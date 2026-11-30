@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>布尔津县低空经济产业基地 · 交互式三维园区视图</title>
+  <style>
+    /* Pure self-contained layout styles (zero external CSS CDN dependency for China/WeChat) */
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-3 { top: 0.75rem; }
+    .top-14 { top: 3.5rem; }
+    .top-16 { top: 4rem; }
+    .top-\[4\.5rem\] { top: 4.5rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .bottom-24 { bottom: 6rem; }
+    .left-3 { left: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .translate-x-\[120\%\] { transform: translateX(120%); }
+    .z-10 { z-index: 10; } .z-20 { z-index: 20; } .z-30 { z-index: 30; } .z-40 { z-index: 40; }
+    .pointer-events-none { pointer-events: none; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-x-auto { overflow-x: auto; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .w-full { width: 100%; } .w-64 { width: 16rem; } .w-72 { width: 18rem; } .w-px { width: 1px; }
+    .w-1\.5 { width: 0.375rem; } .h-1\.5 { height: 0.375rem; }
+    .w-2 { width: 0.5rem; } .h-2 { height: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; } .h-2\.5 { height: 0.625rem; }
+    .w-3 { width: 0.75rem; } .h-3 { height: 0.75rem; }
+    .h-5 { height: 1.25rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-\[calc\(100vw-5rem\)\] { max-width: calc(100vw - 5rem); }
+    .max-w-\[calc\(100vw-1\.5rem\)\] { max-width: calc(100vw - 1.5rem); }
+    .w-\[calc\(100vw-2rem\)\] { width: calc(100vw - 2rem); }
+    .max-h-\[calc\(100vh-8\.5rem\)\] { max-height: calc(100vh - 8.5rem); }
+    .p-4 { padding: 1rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-2 { padding-top: 0.5rem; } .pt-2\.5 { padding-top: 0.625rem; } .pb-2\.5 { padding-bottom: 0.625rem; }
+    .mt-0\.5 { margin-top: 0.125rem; } .mt-1\.5 { margin-top: 0.375rem; } .mt-2\.5 { margin-top: 0.625rem; } .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; } .mb-1\.5 { margin-bottom: 0.375rem; } .mb-2 { margin-bottom: 0.5rem; }
+    .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; } .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid rgba(148,163,184,0.35); }
+    .border-t { border-top: 1px solid rgba(51,65,85,0.7); }
+    .border-b { border-bottom: 1px solid rgba(51,65,85,0.7); }
+    .text-center { text-align: center; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+    .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .leading-tight { line-height: 1.25; } .leading-snug { line-height: 1.375; } .leading-relaxed { line-height: 1.55; }
+    .tracking-wide { letter-spacing: 0.025em; } .tracking-wider { letter-spacing: 0.05em; }
+    .text-white { color: #ffffff; } .text-slate-100 { color: #f1f5f9; } .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; } .text-slate-400 { color: #94a3b8; }
+    .text-sky-200 { color: #bae6fd; } .text-sky-300 { color: #7dd3fc; } .text-sky-400 { color: #38bdf8; }
+    .text-amber-300 { color: #fcd34d; } .text-emerald-200 { color: #a7f3d0; } .text-emerald-300 { color: #6ee7b7; }
+    .bg-sky-400 { background-color: #38bdf8; }
+    .bg-sky-500\/20 { background-color: rgba(14,165,233,0.2); }
+    .bg-sky-500\/30 { background-color: rgba(14,165,233,0.3); }
+    .bg-sky-950\/80 { background-color: rgba(8,47,73,0.8); }
+    .bg-emerald-950\/70 { background-color: rgba(2,44,34,0.7); }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-slate-800\/70 { background-color: rgba(30,41,59,0.7); }
+    .bg-slate-900\/75 { background-color: rgba(15,23,42,0.75); }
+    .bg-\[\#F5D000\] { background-color: #F5D000; } .bg-\[\#6FA832\] { background-color: #6FA832; }
+    .bg-\[\#D96B43\] { background-color: #D96B43; } .bg-\[\#E57A44\] { background-color: #E57A44; }
+    .bg-\[\#0077CC\] { background-color: #0077CC; } .bg-\[\#5DA9D6\] { background-color: #5DA9D6; }
+    .bg-\[\#0E5A5A\] { background-color: #0E5A5A; }
+    .opacity-0 { opacity: 0; }
+    .transition, .transition-all { transition: all 0.22s ease; }
+    button { cursor: pointer; font-family: inherit; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    h1, h2, p { margin: 0; }
+    #loading-overlay {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #0b1626; color: #e2e8f0; text-align: center; padding: 24px;
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: #0b1626;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #canvas-wrap:active { cursor: grabbing; }
+    .glass {
+      background: rgba(11, 24, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 197, 255, 0.18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .label-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .label-pin:hover {
+      transform: translate(-50%, -106%) scale(1.05);
+      z-index: 30;
+    }
+    .btn-pill {
+      transition: all 0.18s ease;
+    }
+    .btn-pill.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+    .btn-pill.active-gold {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+    }
+    /* Custom thin scrollbar for drawer */
+    .thin-scroll::-webkit-scrollbar { width: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 197, 255, 0.28); border-radius: 99px; }
+  </style>
+</head>
+<body class="text-slate-100">
+  <div id="loading-overlay">
+    <div style="font-size:16px;font-weight:700;color:#38bdf8;margin-bottom:8px;">正在加载布尔津低空经济产业基地三维视图...</div>
+    <div id="loading-tip" style="font-size:12px;color:#94a3b8;max-width:340px;line-height:1.6;">
+      如您在微信内直接打开本地文件，请点击右上角「···」选择「用其他应用打开」→ 手机浏览器（Safari/Chrome/自带浏览器）即可畅享 360° 三维交互。
+    </div>
+  </div>
+  <!-- 3D Viewport -->
+  <div id="canvas-wrap"></div>
+
+  <!-- 3D Projected Labels Overlay -->
+  <div id="labels-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+  <!-- Top-Left Header Badge -->
+  <header class="fixed top-3 left-3 z-20 glass rounded-2xl px-4 py-2.5 max-w-[calc(100vw-5rem)]">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold tracking-wide text-white leading-tight">
+          布尔津县低空经济产业基地 · 三维视图
+        </h1>
+        <p class="text-[11px] text-slate-300 leading-snug mt-0.5">
+          新疆恒美亿航智能有限公司 · 规划用地约 127.8 亩 · 总建筑面积 44,580 ㎡
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Construction Progress Slider Pill (70% Current <-> 100% Completed) -->
+  <div id="progress-hud" class="fixed top-[4.5rem] left-3 z-20 glass rounded-2xl px-3.5 py-2 w-64 sm:w-72">
+    <div class="flex items-center justify-between text-[11px] mb-1">
+      <span class="font-semibold text-sky-300">建设进度模拟</span>
+      <span id="progress-val-badge" class="font-bold text-amber-300">100% · 竣工投产</span>
+    </div>
+    <input id="progress-slider" type="range" min="70" max="100" step="1" value="100"
+      class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-400" />
+    <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+      <span>70% 现状(主体/屋面完工)</span>
+      <span>100% 明年6月竣工</span>
+    </div>
+  </div>
+
+  <!-- Guided Tour Subtitle Overlay -->
+  <div id="tour-caption" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-20 glass rounded-2xl px-5 py-3 max-w-xl w-[calc(100vw-2rem)] text-center border-sky-400/40">
+    <div class="flex items-center justify-center gap-2 mb-1">
+      <span id="tour-step-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/30 text-sky-200 border border-sky-400/40">自动导览 1/5</span>
+      <span id="tour-step-title" class="text-sm font-bold text-white">鸟瞰全景总览</span>
+    </div>
+    <p id="tour-step-desc" class="text-xs text-slate-200 leading-relaxed"></p>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-40 glass rounded-full px-4 py-2 text-xs font-medium text-emerald-300 border-emerald-400/40 shadow-xl"></div>
+
+  <!-- Top-Right Drawer Toggle Button -->
+  <button id="toggle-drawer-btn" type="button"
+    class="fixed top-3 right-3 z-30 glass rounded-xl px-3 py-2 text-xs font-medium text-sky-200 hover:text-white hover:border-sky-400/50 transition flex items-center gap-1.5"
+    title="展开或收起园区信息面板">
+    <span id="drawer-btn-icon">▤</span>
+    <span class="hidden sm:inline">园区详情</span>
+  </button>
+
+  <!-- Right-Side Info Drawer -->
+  <aside id="info-drawer"
+    class="fixed top-14 right-3 z-20 w-72 sm:w-80 max-h-[calc(100vh-8.5rem)] overflow-y-auto thin-scroll glass rounded-2xl p-4 transition-all duration-300">
+    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-700/70">
+      <div>
+        <span id="info-tag" class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+          园区总览
+        </span>
+        <h2 id="info-title" class="text-base font-bold text-white mt-1.5 leading-snug">
+          布尔津低空经济产业基地
+        </h2>
+      </div>
+      <button id="reset-select-btn" type="button"
+        class="text-[11px] text-slate-400 hover:text-sky-300 px-2 py-1 rounded-lg hover:bg-slate-800/70 transition hidden">
+        返回总览
+      </button>
+    </div>
+
+    <p id="info-desc" class="text-xs text-slate-300 leading-relaxed mt-2.5">
+      落户新疆布尔津县城南工业园区，集载人飞行器孵化研发、生产总装、展示销售、科普研学与文旅融合场景开发为一体的“梦工厂”。点击画面中任意建筑可查看详细规划指标。
+    </p>
+
+    <!-- Key Metrics Grid -->
+    <div id="info-metrics" class="grid grid-cols-2 gap-2 mt-3"></div>
+
+    <!-- Detail Bullets -->
+    <div id="info-bullets-wrap" class="mt-3 pt-2.5 border-t border-slate-700/70">
+      <div class="text-[11px] font-semibold text-sky-300 mb-1.5">核心组成与规划亮点</div>
+      <ul id="info-bullets" class="space-y-1.5 text-xs text-slate-200 leading-relaxed"></ul>
+    </div>
+
+    <!-- Zoning Legend (visible in zoning mode) -->
+    <div id="zoning-legend" class="hidden mt-3 pt-2.5 border-t border-slate-700/70">
+      <div class="text-[11px] font-semibold text-amber-300 mb-2">综合楼立体功能分区图例</div>
+      <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-200">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#F5D000] inline-block"></span>四层研发</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#6FA832] inline-block"></span>二、三层办公</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D96B43] inline-block"></span>一层展厅</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#E57A44] inline-block"></span>咖啡观演台/阶梯</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#0077CC] inline-block"></span>标间宿舍</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#5DA9D6] inline-block"></span>员工宿舍</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#0E5A5A] inline-block"></span>员工餐厅</div>
+      </div>
+    </div>
+
+    <div class="mt-3 pt-2 border-t border-slate-800 text-[10px] text-slate-400 flex items-center justify-between">
+      <span>左键旋转 · 滚轮缩放 · 右键平移</span>
+      <span>点击建筑高亮</span>
+    </div>
+  </aside>
+
+  <!-- Bottom Floating Control Bar -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 glass rounded-2xl px-2.5 py-2 max-w-[calc(100vw-1.5rem)] overflow-x-auto">
+    <div class="flex items-center gap-1.5 whitespace-nowrap">
+      <!-- Viewpoint Presets -->
+      <span class="text-[10px] text-slate-400 px-1.5 hidden md:inline">视角</span>
+      <button type="button" data-cam="birdseye" class="cam-btn btn-pill active text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        鸟瞰全景
+      </button>
+      <button type="button" data-cam="complex" class="cam-btn btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        综合楼特写
+      </button>
+      <button type="button" data-cam="workshops" class="cam-btn btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        车间产线
+      </button>
+      <button type="button" data-cam="runway" class="cam-btn btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        滑翔跑道
+      </button>
+      <button type="button" data-cam="top" class="cam-btn btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        顶视总平
+      </button>
+
+      <span class="h-5 w-px bg-slate-700 mx-1"></span>
+
+      <!-- Visual Modes -->
+      <button id="mode-realistic" type="button" class="mode-btn btn-pill active-gold text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        实景规划
+      </button>
+      <button id="mode-zoning" type="button" class="mode-btn btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        功能分区
+      </button>
+      <button id="mode-cutaway" type="button" class="mode-btn btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        厂房剖视
+      </button>
+
+      <span class="h-5 w-px bg-slate-700 mx-1"></span>
+
+      <!-- Toggles & Highlight Features -->
+      <button id="btn-chase" type="button" class="btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        跟随216
+      </button>
+      <button id="toggle-corridor" type="button" class="btn-pill active text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        低空航路
+      </button>
+      <button id="toggle-night" type="button" class="btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        夜景演艺
+      </button>
+      <button id="toggle-labels" type="button" class="btn-pill active text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        标注
+      </button>
+      <button id="toggle-zoning-labels" type="button" class="btn-pill active-gold text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        分区标注
+      </button>
+      <button id="toggle-flight" type="button" class="btn-pill active text-xs px-2.5 py-1.5 rounded-xl border border-slate-600/60 bg-slate-800/70 text-slate-200 hover:bg-slate-700">
+        试飞动画
+      </button>
+
+      <span class="h-5 w-px bg-slate-700 mx-1"></span>
+
+      <button id="btn-tour" type="button" class="btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-sky-500/50 bg-sky-950/80 text-sky-200 hover:bg-sky-800">
+        ▶ 自动导览
+      </button>
+      <button id="btn-screenshot" type="button" class="btn-pill text-xs px-2.5 py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-950/70 text-emerald-200 hover:bg-emerald-800" title="隐藏界面并导出高清三维PNG大图">
+        导出高清图
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function loadThreeAndBoot() {
+      var urls = [
+        'https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js',
+        'https://lib.baomitu.com/three.js/r128/three.min.js',
+        'https://cdn.staticfile.net/three.js/r128/three.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+      ];
+      var idx = 0;
+      function tryNext() {
+        if (window.THREE) {
+          var ov = document.getElementById('loading-overlay');
+          if (ov) ov.style.display = 'none';
+          bootScene();
+          return;
+        }
+        if (idx >= urls.length) {
+          var tip = document.getElementById('loading-tip');
+          if (tip) tip.innerHTML = '三维引擎加载失败：请确认手机已联网，并点击右上角「···」选择「用浏览器打开」。';
+          return;
+        }
+        var sc = document.createElement('script');
+        sc.src = urls[idx++];
+        sc.onload = function () {
+          if (window.THREE) {
+            var ov = document.getElementById('loading-overlay');
+            if (ov) ov.style.display = 'none';
+            bootScene();
+          } else {
+            tryNext();
+          }
+        };
+        sc.onerror = tryNext;
+        document.head.appendChild(sc);
+      }
+      tryNext();
+    })();
+
+    function bootScene() {
+      'use strict';
+
+      // =========================================================================
+      // 1. Grounded Architectural Data (Strictly from User Materials)
+      // =========================================================================
+      const CAMPUS_OVERVIEW = {
+        id: 'overview',
+        tag: '园区总览',
+        title: '布尔津县低空经济产业基地建设项目',
+        desc: '位于新疆布尔津县城南工业园区，由新疆恒美亿航智能有限公司投资建设。建成后将围绕载人飞行器孵化研发、生产总装、展示销售、科普研学及文旅融合应用场景开展建设，打造低空经济产业基地。',
+        metrics: [
+          { label: '规划用地面积', value: '约 127.8 亩' },
+          { label: '总建筑面积', value: '44,580 ㎡' },
+          { label: '当前建设进度', value: '整体已完成 70%' },
+          { label: '三年年产值目标', value: '力争达到 15 亿元' }
+        ],
+        bullets: [
+          '建筑单体：综合楼 1 栋（11,757.78㎡）、加工车间 3 栋（约 9,000㎡）、装配车间 3 栋（约 22,000㎡）',
+          '规划产能：EH216系列商业载人无人航空器 500 架（台）、各类体育运动文旅类机型 2,000 架（台）',
+          '建设周期：计划工期 18 个月（2025年7月—2026年12月），主体工程已全部完成，预计明年6月竣工',
+          '注：产能、产值及文旅应用为项目规划目标，实际建设和投产安排以审批及实施进度为准'
+        ]
+      };
+
+      const BUILDING_DATA = {
+        complex_main: {
+          id: 'complex_main',
+          tag: '核心中枢 · 主楼',
+          title: '综合楼（1栋 · 研发与展示主楼）',
+          desc: '园区核心研发、展示与运营中枢，包含一层展厅、二三层办公、四层研发，屋顶设双垂直起降停机坪，正前方配置屋顶咖啡观演台与景观阶梯。',
+          metrics: [
+            { label: '综合楼建筑面积', value: '11,757.78 ㎡' },
+            { label: '主体层数', value: '4 层（研发展示办公）' },
+            { label: '屋顶设施', value: '双垂直起降停机坪' },
+            { label: '当前进度', value: '主体、门窗、外墙及屋面完成' }
+          ],
+          bullets: [
+            '一层展厅：面向产品展示销售、科普研学与政企考察接待',
+            '二、三层办公：统筹基地生产运营、新疆文旅场景开发与项目推进',
+            '四层研发：聚焦载人飞行器孵化研发与技术验证',
+            '前侧看台：屋顶咖啡观演台与阶梯直面无人机表演场地'
+          ]
+        },
+        complex_annex: {
+          id: 'complex_annex',
+          tag: '综合楼 · 生活辅楼',
+          title: '综合楼生活配套（餐厅与宿舍）',
+          desc: '隶属综合楼（总建面 11,757.78㎡）东侧生活配套翼，采用 L 型围合布局，实现研发办公与食宿保障动静分离。',
+          metrics: [
+            { label: '所属单体', value: '综合楼（11,757.78㎡）' },
+            { label: '建筑层数', value: '3 层' },
+            { label: '空间构成', value: '餐厅 + 员工/标间宿舍' },
+            { label: '施工状态', value: '外墙粉刷与门窗已完工' }
+          ],
+          bullets: [
+            '一层：员工餐厅，满足园区研发制造团队日常用餐需求',
+            '二层：员工宿舍，服务装配与加工一线技术骨干',
+            '三层：标间宿舍，保障研发专家与来访团队驻场住宿'
+          ]
+        },
+        assembly: {
+          id: 'assembly',
+          tag: '核心制造 · 3栋',
+          title: '装配车间（3栋）',
+          desc: '三栋大跨度装配车间，承担“亿航智能”EH216系列商业载人无人航空器及各类体育运动文旅类机型的生产总装与调试。',
+          metrics: [
+            { label: '装配车间总建面', value: '约 22,000 ㎡（3栋）' },
+            { label: 'EH216系列规划产能', value: '500 架（台）' },
+            { label: '文旅运动机型产能', value: '2,000 架（台）' },
+            { label: '产值规划目标', value: '三年内年产值 15 亿元' }
+          ],
+          bullets: [
+            '同时布局动力伞、动力三角翼、牵引伞等飞行产品',
+            '配套生产体育运动文旅类陆地平衡车、无人驾驶游船（艇）等产品',
+            '切换至“厂房剖视”模式可直观查看内部钢结构桁架与总装工位'
+          ]
+        },
+        machining: {
+          id: 'machining',
+          tag: '配套制造 · 3栋',
+          title: '加工车间（3栋）',
+          desc: '三栋配套加工车间，与三栋装配车间有序衔接，为载人飞行器及体育运动文旅装备提供零部件加工与前置制造支撑。',
+          metrics: [
+            { label: '加工车间总建面', value: '约 9,000 ㎡（3栋）' },
+            { label: '建筑数量', value: '3 栋配套加工厂房' },
+            { label: '施工进度', value: '主体、屋面及雨棚完成' },
+            { label: '协同模式', value: '直连 3 栋装配车间' }
+          ],
+          bullets: [
+            '与装配车间形成高效工艺衔接，支撑全产业链装配制造',
+            '基础回填、门窗、外墙粉刷、屋面及雨棚等节点均已完成'
+          ]
+        },
+        runway: {
+          id: 'runway',
+          tag: '配套设施 · 试飞',
+          title: '航空器滑翔跑道',
+          desc: '基地配套建设的专用航空器滑翔跑道，紧邻装配车间，满足动力伞、动力三角翼、牵引伞及载人飞行器的出厂测试与试飞需求。',
+          metrics: [
+            { label: '设施类型', value: '航空器滑翔跑道' },
+            { label: '功能定位', value: '出厂测试与试飞验证' },
+            { label: '文旅应用', value: '低空观光 / 景区航线接驳' },
+            { label: '冰雪服务', value: '支持滑雪场增值服务开发' }
+          ],
+          bullets: [
+            '面向新疆及周边旅游资源，支撑低空观光、滑雪场增值服务与景区航线接驳',
+            '与无人机表演场地、综合楼屋顶双停机坪共同构成基地飞行测试区'
+          ]
+        },
+        plaza: {
+          id: 'plaza',
+          tag: '配套设施 · 演艺',
+          title: '无人机表演场地',
+          desc: '位于综合楼前侧与滑翔跑道之间的开阔场地，与综合楼屋顶咖啡观演台呼应，服务科普研学、展示销售及文旅融合表演场景。',
+          metrics: [
+            { label: '设施类型', value: '无人机表演场地' },
+            { label: '核心场景', value: '展示销售 / 科普研学' },
+            { label: '配套工程', value: '道路、绿化、停车位' },
+            { label: '特色预览', value: '点击“夜景演艺”看灯阵' }
+          ],
+          bullets: [
+            '促进低空经济与新疆文旅产业融合发展，打造可看可体验的科普研学空间',
+            '支持一键切换“夜景演艺”模式，预览广场上空无人机编队灯光秀'
+          ]
+        },
+        fire_room: {
+          id: 'fire_room',
+          tag: '配套工程 · 进度',
+          title: '园区入口与室外综合配套',
+          desc: '统筹园区道路、绿化、停车位、围墙及室外综合管网等配套设施建设，保障基地按期竣工投产。',
+          metrics: [
+            { label: '计划建设工期', value: '18 个月' },
+            { label: '公示建设期', value: '2025.7 — 2026.12' },
+            { label: '当前整体进度', value: '已完成 70%' },
+            { label: '预计竣工时间', value: '明年 6 月份' }
+          ],
+          bullets: [
+            '受冬季低温影响，当前主体工程、基础回填、门窗、外墙粉刷、室外栏杆上人屋面铺贴、雨棚及屋面已完成',
+            '后续将重点推进道路、绿化、停车位、围墙及室外综合管网衔接'
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 2. Three.js Scene, Renderer & Lighting Setup
+      // =========================================================================
+      const container = document.getElementById('canvas-wrap');
+      const labelsLayer = document.getElementById('labels-layer');
+
+      const scene = new THREE.Scene();
+      const daySkyColor = new THREE.Color(0xcce6f7);
+      const nightSkyColor = new THREE.Color(0x071120);
+      scene.background = daySkyColor.clone();
+      scene.fog = new THREE.FogExp2(0xcce6f7, 0.00115);
+
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 1, 1600);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      // Lights
+      const hemiLight = new THREE.HemisphereLight(0xdff1ff, 0x4b6344, 0.72);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff6e5, 1.15);
+      sunLight.position.set(160, 210, 140);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 20;
+      sunLight.shadow.camera.far = 650;
+      const d = 220;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      const fillLight = new THREE.DirectionalLight(0x8ec5ff, 0.32);
+      fillLight.position.set(-140, 90, -120);
+      scene.add(fillLight);
+
+      // =========================================================================
+      // 3. Procedural Canvas Textures (Zero External Asset Dependencies)
+      // =========================================================================
+      function makeHelipadTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#dde5ee';
+        ctx.fillRect(0, 0, 256, 256);
+        // Outer circle
+        ctx.strokeStyle = '#1b6ca8';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(128, 128, 96, 0, Math.PI * 2);
+        ctx.stroke();
+        // Dashed inner ring
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath();
+        ctx.arc(128, 128, 76, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Letter H
+        ctx.fillStyle = '#1b6ca8';
+        ctx.font = 'bold 116px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('H', 128, 134);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function makePlazaTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#d8dee6';
+        ctx.fillRect(0, 0, 512, 512);
+        // Subtle architectural stripe paving matching birdseye.jpg
+        ctx.fillStyle = '#c4ccd6';
+        for (let y = 0; y < 512; y += 24) {
+          ctx.fillRect(0, y, 512, 10);
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 2;
+        for (let x = 0; x < 512; x += 64) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 512);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function makeRunwayTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 1024;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#b45a3e';
+        ctx.fillRect(0, 0, 256, 1024);
+        // Subtle asphalt grain stripes
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        for (let x = 0; x < 256; x += 16) {
+          ctx.fillRect(x, 0, 6, 1024);
+        }
+        // White side border lines
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(14, 16, 5, 992);
+        ctx.fillRect(237, 16, 5, 992);
+        // Dashed centerline
+        for (let y = 80; y < 944; y += 64) {
+          ctx.fillRect(124, y, 8, 34);
+        }
+        // Threshold piano keys
+        for (let x = 34; x <= 212; x += 22) {
+          ctx.fillRect(x, 22, 10, 36);
+          ctx.fillRect(x, 966, 10, 36);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function makeFacadeTexture(isMain) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#e4dfd3'; // Warm beige-stone matching complex_render.jpg
+        ctx.fillRect(0, 0, 512, 256);
+        // Vertical window bays
+        const cols = isMain ? 16 : 10;
+        const pad = 10;
+        const colW = (512 - pad * 2) / cols;
+        for (let i = 0; i < cols; i++) {
+          const x = pad + i * colW + 4;
+          const w = colW - 8;
+          ctx.fillStyle = '#274059';
+          ctx.fillRect(x, 28, w, 198);
+          // Glass reflection highlight
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.35)';
+          ctx.fillRect(x + 2, 30, w * 0.35, 194);
+          // Dark mullion frame
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, 28, w, 198);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function makeRoofCorrugatedTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#5a6d82';
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = '#4a5b6e';
+        for (let x = 0; x < 256; x += 12) {
+          ctx.fillRect(x, 0, 5, 256);
+        }
+        // Skylight strips
+        ctx.fillStyle = '#9bb8d3';
+        ctx.fillRect(0, 54, 256, 16);
+        ctx.fillRect(0, 186, 256, 16);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 2);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const helipadTex = makeHelipadTexture();
+      const plazaTex = makePlazaTexture();
+      const runwayTex = makeRunwayTexture();
+      const mainFacadeTex = makeFacadeTexture(true);
+      const annexFacadeTex = makeFacadeTexture(false);
+      const roofTex = makeRoofCorrugatedTexture();
+
+      // =========================================================================
+      // 4. Build Campus Ground, Roads, Neighboring Plots & Trees
+      // =========================================================================
+      const interactiveMeshes = [];
+      const groupByKey = {};
+      const realisticMaterials = []; // { mesh, realMat, zoningMat, isRoof }
+      const nightGlowMeshes = [];
+
+      function registerMesh(mesh, key, zoningColor, isRoof) {
+        mesh.userData.buildingKey = key;
+        interactiveMeshes.push(mesh);
+        if (!groupByKey[key]) groupByKey[key] = [];
+        groupByKey[key].push(mesh);
+        if (zoningColor !== null) {
+          const zMat = new THREE.MeshStandardMaterial({
+            color: zoningColor,
+            roughness: 0.45,
+            metalness: 0.08,
+            transparent: false,
+            opacity: 1.0
+          });
+          realisticMaterials.push({
+            mesh,
+            realMat: mesh.material,
+            zoningMat: zMat,
+            isRoof: Boolean(isRoof)
+          });
+        }
+      }
+
+      // Vast surrounding terrain
+      const terrain = new THREE.Mesh(
+        new THREE.PlaneGeometry(1400, 1400),
+        new THREE.MeshStandardMaterial({ color: 0x5c7c4e, roughness: 0.95 })
+      );
+      terrain.rotation.x = -Math.PI / 2;
+      terrain.position.y = -0.35;
+      terrain.receiveShadow = true;
+      scene.add(terrain);
+
+      // Campus base paved platform (300m x 240m -> ~127.8亩 scale)
+      const sitePad = new THREE.Mesh(
+        new THREE.BoxGeometry(304, 0.5, 244),
+        new THREE.MeshStandardMaterial({ color: 0xcbd2d9, roughness: 0.9 })
+      );
+      sitePad.position.set(0, -0.1, 0);
+      sitePad.receiveShadow = true;
+      scene.add(sitePad);
+
+      // Campus Perimeter Roads (兴业南三路 Front + 兴业南二路 Back + side roads)
+      const roadMat = new THREE.MeshStandardMaterial({ color: 0x3b4452, roughness: 0.85 });
+      const frontRoad = new THREE.Mesh(new THREE.BoxGeometry(480, 0.2, 20), roadMat);
+      frontRoad.position.set(0, -0.15, 138);
+      frontRoad.receiveShadow = true;
+      scene.add(frontRoad);
+
+      const backRoad = new THREE.Mesh(new THREE.BoxGeometry(480, 0.2, 18), roadMat);
+      backRoad.position.set(0, -0.15, -138);
+      backRoad.receiveShadow = true;
+      scene.add(backRoad);
+
+      // Road lane dashes
+      const dashMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
+      for (let x = -210; x <= 210; x += 22) {
+        const d1 = new THREE.Mesh(new THREE.BoxGeometry(10, 0.05, 0.6), dashMat);
+        d1.position.set(x, -0.02, 138);
+        scene.add(d1);
+        const d2 = new THREE.Mesh(new THREE.BoxGeometry(10, 0.05, 0.6), dashMat);
+        d2.position.set(x, -0.02, -138);
+        scene.add(d2);
+      }
+
+      // Internal logistics road grid (dark asphalt lanes)
+      const lane1 = new THREE.Mesh(new THREE.BoxGeometry(14, 0.08, 236), roadMat);
+      lane1.position.set(42, 0.16, 0);
+      lane1.receiveShadow = true;
+      scene.add(lane1);
+
+      const lane2 = new THREE.Mesh(new THREE.BoxGeometry(292, 0.08, 12), roadMat);
+      lane2.position.set(0, 0.16, 22);
+      lane2.receiveShadow = true;
+      scene.add(lane2);
+
+      // Neighboring industrial plots (subtle low-contrast context blocks)
+      const neighborMat = new THREE.MeshStandardMaterial({ color: 0x7b8794, roughness: 0.85 });
+      const neighborSpecs = [
+        { x: -195, z: -60, w: 50, h: 11, d: 70 }, // 西侧：上氢能源地块
+        { x: -195, z: 45, w: 46, h: 10, d: 64 },
+        { x: 195, z: -68, w: 52, h: 12, d: 56 },  // 东侧：运达/东方电气地块
+        { x: 195, z: 12, w: 52, h: 12, d: 56 },
+        { x: 195, z: 86, w: 48, h: 11, d: 46 }
+      ];
+      neighborSpecs.forEach(n => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(n.w, n.h, n.d), neighborMat);
+        m.position.set(n.x, n.h / 2 - 0.2, n.z);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        scene.add(m);
+      });
+
+      // =========================================================================
+      // 5. Aircraft Gliding Runway (West strip, full length)
+      // =========================================================================
+      const runwayMat = new THREE.MeshStandardMaterial({ map: runwayTex, roughness: 0.85 });
+      const runway = new THREE.Mesh(new THREE.BoxGeometry(44, 0.22, 224), runwayMat);
+      runway.position.set(-122, 0.22, 0);
+      runway.receiveShadow = true;
+      scene.add(runway);
+      registerMesh(runway, 'runway', 0xc95f3c, false);
+
+      // Runway edge night lights
+      const runwayLights = [];
+      for (let z = -104; z <= 104; z += 26) {
+        [-143, -101].forEach(rx => {
+          const bulb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.55, 8, 8),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+          );
+          bulb.position.set(rx, 0.65, z);
+          bulb.visible = false;
+          scene.add(bulb);
+          runwayLights.push(bulb);
+        });
+      }
+
+      // =========================================================================
+      // 6. Drone Performance Plaza (Front-Center, with 6 Tour Buses)
+      // =========================================================================
+      const plazaMat = new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.82 });
+      const plaza = new THREE.Mesh(new THREE.BoxGeometry(92, 0.22, 78), plazaMat);
+      plaza.position.set(-44, 0.22, 72);
+      plaza.receiveShadow = true;
+      scene.add(plaza);
+      registerMesh(plaza, 'plaza', 0x64748b, false);
+
+      // Tour buses parked along plaza west edge (matching birdseye.jpg!)
+      const finishedDecorGroup = new THREE.Group();
+      scene.add(finishedDecorGroup);
+
+      const busBodyMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 });
+      const busGlassMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2 });
+      for (let i = 0; i < 4; i++) {
+        const bus = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.2, 11.5), busBodyMat);
+        body.position.y = 1.9;
+        body.castShadow = true;
+        const win = new THREE.Mesh(new THREE.BoxGeometry(3.3, 1.2, 9.8), busGlassMat);
+        win.position.y = 2.4;
+        bus.add(body, win);
+        bus.position.set(-80 + i * 5.2, 0.3, 96 - i * 4.5);
+        bus.rotation.y = -0.35;
+        finishedDecorGroup.add(bus);
+      }
+
+      // =========================================================================
+      // 7. Multi-Story R&D Complex Building (Main + Stepped Terrace + Annex)
+      //    Exact match to complex_render.jpg & complex_3d_zoning.jpg
+      // =========================================================================
+      const complexGroup = new THREE.Group();
+      scene.add(complexGroup);
+
+      // Main Building: 4 stacked floor volumes (X: 52..106 -> w=54, Z: 38..62 -> d=24)
+      const mainX = 79, mainZ = 50, mainW = 54, mainD = 24;
+      const floorSpecsMain = [
+        { y: 2.3, h: 4.4, zCol: 0xD96B43 }, // 一层展厅
+        { y: 6.7, h: 4.2, zCol: 0x6FA832 }, // 二层办公
+        { y: 10.9, h: 4.2, zCol: 0x6FA832 }, // 三层办公
+        { y: 15.1, h: 4.2, zCol: 0xF5D000 }  // 四层研发
+      ];
+      floorSpecsMain.forEach((f, idx) => {
+        const wallMat = new THREE.MeshStandardMaterial({
+          map: mainFacadeTex,
+          roughness: 0.55,
+          metalness: 0.08
+        });
+        const floorMesh = new THREE.Mesh(new THREE.BoxGeometry(mainW, f.h, mainD), wallMat);
+        floorMesh.position.set(mainX, f.y, mainZ);
+        floorMesh.castShadow = true;
+        floorMesh.receiveShadow = true;
+        complexGroup.add(floorMesh);
+        registerMesh(floorMesh, 'complex_main', f.zCol, false);
+        nightGlowMeshes.push(floorMesh);
+
+        // Floor slab horizontal band
+        const slab = new THREE.Mesh(
+          new THREE.BoxGeometry(mainW + 0.6, 0.45, mainD + 0.6),
+          new THREE.MeshStandardMaterial({ color: 0xded9cd, roughness: 0.7 })
+        );
+        slab.position.set(mainX, f.y + f.h / 2, mainZ);
+        complexGroup.add(slab);
+      });
+
+      // Signature Bright Yellow Entrance Frame on Main Building (from complex_render.jpg)
+      const yellowAccentMat = new THREE.MeshStandardMaterial({ color: 0xf5b800, roughness: 0.4 });
+      const entTop = new THREE.Mesh(new THREE.BoxGeometry(16, 0.9, 1.6), yellowAccentMat);
+      entTop.position.set(mainX + 2, 4.4, mainZ + mainD / 2 + 0.6);
+      const entL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 4.4, 1.6), yellowAccentMat);
+      entL.position.set(mainX - 5.6, 2.2, mainZ + mainD / 2 + 0.6);
+      const entR = new THREE.Mesh(new THREE.BoxGeometry(0.9, 4.4, 1.6), yellowAccentMat);
+      entR.position.set(mainX + 9.6, 2.2, mainZ + mainD / 2 + 0.6);
+      complexGroup.add(entTop, entL, entR);
+
+      // Rooftop Dual Helipads (H & H) on Main Building Roof!
+      const roofBase = new THREE.Mesh(
+        new THREE.BoxGeometry(mainW + 0.8, 0.6, mainD + 0.8),
+        new THREE.MeshStandardMaterial({ color: 0xdbe3ec, roughness: 0.7 })
+      );
+      roofBase.position.set(mainX, 17.5, mainZ);
+      roofBase.receiveShadow = true;
+      complexGroup.add(roofBase);
+      registerMesh(roofBase, 'complex_main', 0xF5D000, false);
+
+      const helipadMat = new THREE.MeshStandardMaterial({ map: helipadTex, roughness: 0.6 });
+      const heli1 = new THREE.Mesh(new THREE.PlaneGeometry(17, 17), helipadMat);
+      heli1.rotation.x = -Math.PI / 2;
+      heli1.position.set(mainX - 13, 17.85, mainZ);
+      const heli2 = new THREE.Mesh(new THREE.PlaneGeometry(17, 17), helipadMat);
+      heli2.rotation.x = -Math.PI / 2;
+      heli2.position.set(mainX + 13, 17.85, mainZ);
+      complexGroup.add(heli1, heli2);
+
+      // Rooftop Coffee Viewing Terrace & Landscaped Amphitheater Steps — directly IN FRONT of Main Building
+      const terraceX = 68;
+      const terraceBase = new THREE.Mesh(
+        new THREE.BoxGeometry(30, 5.0, 17),
+        new THREE.MeshStandardMaterial({ color: 0xd8d3c8, roughness: 0.7 })
+      );
+      terraceBase.position.set(terraceX, 2.5, 70.5);
+      terraceBase.castShadow = true;
+      terraceBase.receiveShadow = true;
+      complexGroup.add(terraceBase);
+      registerMesh(terraceBase, 'complex_main', 0xE57A44, false);
+
+      // Glass guardrail & cafe parasols on top of the viewing terrace
+      const railMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.45, roughness: 0.2 });
+      const railL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.1, 16.5), railMat);
+      railL.position.set(terraceX - 14.8, 5.55, 70.5);
+      const railR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.1, 16.5), railMat);
+      railR.position.set(terraceX + 14.8, 5.55, 70.5);
+      complexGroup.add(railL, railR);
+
+      const umbrellaMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+      const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5 });
+      [-8, 0, 8].forEach(ux => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.6, 6), poleMat);
+        pole.position.set(terraceX + ux, 6.3, 68.5);
+        const top = new THREE.Mesh(new THREE.ConeGeometry(2.1, 0.7, 8), umbrellaMat);
+        top.position.set(terraceX + ux, 7.6, 68.5);
+        top.castShadow = true;
+        complexGroup.add(pole, top);
+      });
+
+      // Stepped landscape amphitheater stairs descending forward in front of the terrace
+      for (let s = 0; s < 5; s++) {
+        const stepH = 4.6 - s * 0.88;
+        const step = new THREE.Mesh(
+          new THREE.BoxGeometry(28, stepH, 3.2),
+          new THREE.MeshStandardMaterial({ color: s % 2 === 0 ? 0xe6e2d8 : 0x5c8a47, roughness: 0.8 })
+        );
+        step.position.set(terraceX, stepH / 2, 80.5 + s * 3.1);
+        step.castShadow = true;
+        step.receiveShadow = true;
+        complexGroup.add(step);
+        registerMesh(step, 'complex_main', 0xE57A44, false);
+      }
+
+      // Annex Building (3 floors, perpendicular on East side: Restaurant + Staff Dorm + Standard Dorm)
+      const annexX = 122, annexZ = 72, annexW = 20, annexD = 54;
+      const floorSpecsAnnex = [
+        { y: 2.2, h: 4.2, zCol: 0x0E5A5A }, // 餐厅
+        { y: 6.4, h: 4.0, zCol: 0x5DA9D6 }, // 员工宿舍
+        { y: 10.4, h: 4.0, zCol: 0x0077CC } // 标间宿舍
+      ];
+      floorSpecsAnnex.forEach(f => {
+        const aMat = new THREE.MeshStandardMaterial({
+          map: annexFacadeTex,
+          roughness: 0.55,
+          metalness: 0.08
+        });
+        const m = new THREE.Mesh(new THREE.BoxGeometry(annexW, f.h, annexD), aMat);
+        m.position.set(annexX, f.y, annexZ);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        complexGroup.add(m);
+        registerMesh(m, 'complex_annex', f.zCol, false);
+        nightGlowMeshes.push(m);
+      });
+      // Annex roof & yellow entrance
+      const annexRoof = new THREE.Mesh(
+        new THREE.BoxGeometry(annexW + 0.6, 0.5, annexD + 0.6),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.75 })
+      );
+      annexRoof.position.set(annexX, 12.6, annexZ);
+      complexGroup.add(annexRoof);
+      registerMesh(annexRoof, 'complex_annex', 0x0077CC, false);
+
+      const annexEnt = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.0, 9), yellowAccentMat);
+      annexEnt.position.set(annexX - annexW / 2 - 0.4, 2.1, annexZ + 12);
+      complexGroup.add(annexEnt);
+
+      // Courtyard lawn & Fire Control Room (80㎡)
+      const lawn = new THREE.Mesh(
+        new THREE.BoxGeometry(22, 0.25, 24),
+        new THREE.MeshStandardMaterial({ color: 0x62964a, roughness: 0.9 })
+      );
+      lawn.position.set(98, 0.2, 82);
+      lawn.receiveShadow = true;
+      scene.add(lawn);
+
+      const fireRoom = new THREE.Mesh(
+        new THREE.BoxGeometry(10, 4.2, 8),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 })
+      );
+      fireRoom.position.set(136, 2.2, 108);
+      fireRoom.castShadow = true;
+      fireRoom.receiveShadow = true;
+      scene.add(fireRoom);
+      registerMesh(fireRoom, 'fire_room', 0xef4444, false);
+
+      // =========================================================================
+      // 8. 3 Assembly Workshops (22,000㎡) + 3 Machining Workshops (9,000㎡)
+      //    With Full Interior Trusses, Gantry Cranes & EH216-S Assembly Bays!
+      // =========================================================================
+      const workshopRoofs = [];
+      const workshopInteriors = [];
+      const animatedCranes = [];
+      const animatedPods = [];
+
+      function buildWorkshopHall(cx, cz, lengthX, widthZ, heightY, key, zoningCol, isAssembly) {
+        const g = new THREE.Group();
+        g.position.set(cx, 0, cz);
+        scene.add(g);
+
+        // Concrete interior floor
+        const floor = new THREE.Mesh(
+          new THREE.BoxGeometry(lengthX - 0.6, 0.3, widthZ - 0.6),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 })
+        );
+        floor.position.y = 0.25;
+        floor.receiveShadow = true;
+        g.add(floor);
+
+        // Perimeter Walls (light industrial steel panel + yellow lower band matching birdseye.jpg)
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xdce3ec, roughness: 0.65, metalness: 0.15 });
+        const wallThick = 0.8;
+
+        const wallN = new THREE.Mesh(new THREE.BoxGeometry(lengthX, heightY, wallThick), wallMat);
+        wallN.position.set(0, heightY / 2, -widthZ / 2 + wallThick / 2);
+        const wallS = new THREE.Mesh(new THREE.BoxGeometry(lengthX, heightY, wallThick), wallMat);
+        wallS.position.set(0, heightY / 2, widthZ / 2 - wallThick / 2);
+        const wallW = new THREE.Mesh(new THREE.BoxGeometry(wallThick, heightY, widthZ), wallMat);
+        wallW.position.set(-lengthX / 2 + wallThick / 2, heightY / 2, 0);
+        const wallE = new THREE.Mesh(new THREE.BoxGeometry(wallThick, heightY, widthZ), wallMat);
+        wallE.position.set(lengthX / 2 - wallThick / 2, heightY / 2, 0);
+
+        [wallN, wallS, wallW, wallE].forEach(w => {
+          w.castShadow = true;
+          w.receiveShadow = true;
+          g.add(w);
+          registerMesh(w, key, zoningCol, false);
+        });
+
+        // Yellow architectural stripe band along south/front wall (signature look from birdseye.jpg)
+        const stripe = new THREE.Mesh(
+          new THREE.BoxGeometry(lengthX + 0.4, 2.2, widthZ + 0.4),
+          new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.5 })
+        );
+        stripe.position.y = 2.4;
+        g.add(stripe);
+        registerMesh(stripe, key, zoningCol, false);
+
+        // Pitched Corrugated Steel Roof (2 sloped panels)
+        const roofGroup = new THREE.Group();
+        const slopeLen = widthZ / 2 + 1.0;
+        const rMat = new THREE.MeshStandardMaterial({
+          map: roofTex,
+          roughness: 0.55,
+          metalness: 0.3,
+          transparent: true,
+          opacity: 1.0
+        });
+        const roofA = new THREE.Mesh(new THREE.BoxGeometry(lengthX + 1.2, 0.55, slopeLen), rMat);
+        roofA.position.set(0, heightY + 1.1, -widthZ / 4);
+        roofA.rotation.x = 0.14;
+        roofA.castShadow = true;
+        roofA.receiveShadow = true;
+
+        const roofB = new THREE.Mesh(new THREE.BoxGeometry(lengthX + 1.2, 0.55, slopeLen), rMat);
+        roofB.position.set(0, heightY + 1.1, widthZ / 4);
+        roofB.rotation.x = -0.14;
+        roofB.castShadow = true;
+        roofB.receiveShadow = true;
+
+        roofGroup.add(roofA, roofB);
+        g.add(roofGroup);
+        registerMesh(roofA, key, zoningCol, true);
+        registerMesh(roofB, key, zoningCol, true);
+        workshopRoofs.push({ group: roofGroup, baseY: 0, mats: [rMat] });
+
+        // Interior Detail (Visible in Cutaway Mode!)
+        const interior = new THREE.Group();
+        // Steel roof trusses
+        const trussMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 });
+        const numTrusses = isAssembly ? 7 : 5;
+        for (let i = 0; i < numTrusses; i++) {
+          const tx = -lengthX / 2 + 8 + i * ((lengthX - 16) / (numTrusses - 1));
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, widthZ - 2), trussMat);
+          beam.position.set(tx, heightY - 0.6, 0);
+          interior.add(beam);
+        }
+        // Yellow overhead bridge crane (animated in cutaway mode!)
+        const craneMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 });
+        const crane = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.0, widthZ - 3), craneMat);
+        crane.position.set(isAssembly ? 8 : -5, heightY - 2.4, 0);
+        crane.userData = { span: lengthX * 0.36, phase: cz * 0.05 };
+        interior.add(crane);
+        animatedCranes.push(crane);
+
+        // Assembly bays (EH216-S aircraft frames indexing along glowing line) or CNC machines
+        if (isAssembly) {
+          const lineStrip = new THREE.Mesh(
+            new THREE.BoxGeometry(lengthX - 18, 0.08, 1.2),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+          );
+          lineStrip.position.set(0, 0.44, 0);
+          interior.add(lineStrip);
+          const bayMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5 });
+          const craftMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 });
+          for (let b = 0; b < 4; b++) {
+            const bx = -lengthX / 2 + 18 + b * 24;
+            const pad = new THREE.Mesh(new THREE.BoxGeometry(10, 0.15, 10), bayMat);
+            pad.position.set(bx, 0.45, 0);
+            const pod = new THREE.Mesh(new THREE.SphereGeometry(2.3, 12, 10), craftMat);
+            pod.scale.set(1.25, 0.85, 0.92);
+            pod.position.set(bx, 2.0, 0);
+            pod.userData = { baseX: bx, minX: -lengthX / 2 + 14, maxX: lengthX / 2 - 14, offset: b * 24 };
+            interior.add(pod);
+            interior.add(pad);
+            animatedPods.push(pod);
+          }
+        } else {
+          const machMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 });
+          for (let b = 0; b < 3; b++) {
+            const bx = -lengthX / 2 + 16 + b * 20;
+            const cnc = new THREE.Mesh(new THREE.BoxGeometry(8, 3.2, 7), machMat);
+            cnc.position.set(bx, 2.0, -5);
+            const cnc2 = new THREE.Mesh(new THREE.BoxGeometry(8, 3.2, 7), machMat);
+            cnc2.position.set(bx, 2.0, 6);
+            interior.add(cnc, cnc2);
+          }
+        }
+        g.add(interior);
+        workshopInteriors.push(interior);
+      }
+
+      // 3 Parallel Assembly Workshops (2#, 4#, 6# — 22,000㎡ total)
+      const rowZs = [-86, -44, -2];
+      rowZs.forEach(rz => {
+        buildWorkshopHall(-30, rz, 114, 30, 12.5, 'assembly', 0x0284c7, true);
+      });
+
+      // 3 Parallel Machining Workshops (1#, 3#, 5# — 9,000㎡ total, aligned right behind/east)
+      rowZs.forEach(rz => {
+        buildWorkshopHall(90, rz, 74, 30, 10.2, 'machining', 0x0d9488, false);
+      });
+
+      // =========================================================================
+      // 9. Stylized Trees Lining Campus & Roads
+      // =========================================================================
+      const treesGroup = new THREE.Group();
+      scene.add(treesGroup);
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+      const foliageMat = new THREE.MeshStandardMaterial({ color: 0x3f7a3e, roughness: 0.85 });
+      function addTree(x, z, scale) {
+        const t = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45 * scale, 0.6 * scale, 3.2 * scale, 6), trunkMat);
+        trunk.position.y = 1.6 * scale;
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(2.6 * scale, 6.2 * scale, 7), foliageMat);
+        crown.position.y = 5.4 * scale;
+        crown.castShadow = true;
+        t.add(trunk, crown);
+        t.position.set(x, 0, z);
+        treesGroup.add(t);
+      }
+      for (let x = -146; x <= 146; x += 24) {
+        addTree(x, 125, 1.0);
+        addTree(x, -124, 1.05);
+      }
+      for (let z = -112; z <= 112; z += 24) {
+        addTree(-148, z, 1.05);
+        addTree(148, z, 0.95);
+      }
+
+      // =========================================================================
+      // 10. Animated EH216-S eVTOL Models (8-Arm 16-Rotor) + Night Drone Swarm
+      // =========================================================================
+      const animatedRotors = [];
+      function createEH216S(scale) {
+        const g = new THREE.Group();
+
+        const whiteShellMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2, metalness: 0.18 });
+        const carbonMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.55 });
+        const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.8 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x0b1524, roughness: 0.1, metalness: 0.75, transparent: true, opacity: 0.86 });
+        const seatMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 });
+        const bladeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.4 });
+        const tipRedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        const blurMat = new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
+
+        // Lower carbon-fiber battery belly & structural chassis
+        const belly = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.55, 2.15), carbonMat);
+        belly.position.set(0, 0.92, 0);
+        belly.castShadow = true;
+        g.add(belly);
+
+        // Sculpted white egg/teardrop fuselage body
+        const bodyMain = new THREE.Mesh(new THREE.SphereGeometry(1.55, 22, 16), whiteShellMat);
+        bodyMain.scale.set(1.42, 1.05, 0.94);
+        bodyMain.position.set(-0.15, 2.05, 0);
+        bodyMain.castShadow = true;
+        g.add(bodyMain);
+
+        // Sleek rear taper fairing & dorsal avionics spine (signature EH216-S silhouette)
+        const rearTaper = new THREE.Mesh(new THREE.ConeGeometry(1.18, 2.0, 16), whiteShellMat);
+        rearTaper.rotation.z = Math.PI / 2;
+        rearTaper.scale.set(1.0, 1.0, 0.85);
+        rearTaper.position.set(-1.85, 2.05, 0);
+        g.add(rearTaper);
+
+        const dorsalFin = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.32, 0.42), whiteShellMat);
+        dorsalFin.position.set(-0.45, 3.55, 0);
+        dorsalFin.rotation.z = -0.14;
+        g.add(dorsalFin);
+
+        // Wrap-around dark panoramic front canopy + side gull-wing door windows
+        const frontCanopy = new THREE.Mesh(new THREE.SphereGeometry(1.48, 20, 14), glassMat);
+        frontCanopy.scale.set(1.32, 0.95, 0.90);
+        frontCanopy.position.set(0.45, 2.02, 0);
+        g.add(frontCanopy);
+
+        // Black nose bumper & glossy trim stripe
+        const noseCap = new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 12), carbonMat);
+        noseCap.scale.set(1.05, 0.68, 0.88);
+        noseCap.position.set(1.62, 1.48, 0);
+        g.add(noseCap);
+
+        // Two interior passenger bucket seats visible inside canopy
+        [-0.42, 0.42].forEach(sz => {
+          const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.05, 0.56), seatMat);
+          seatBack.position.set(-0.25, 2.05, sz);
+          seatBack.rotation.z = 0.2;
+          const seatBase = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.2, 0.56), seatMat);
+          seatBase.position.set(0.15, 1.52, sz);
+          g.add(seatBack, seatBase);
+        });
+
+        // Authentic Twin Landing Skids (curved black tubular skids + 4 angled struts)
+        [-1.08, 1.08].forEach(lz => {
+          const skid = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.6, 8), carbonMat);
+          skid.rotation.z = Math.PI / 2;
+          skid.position.set(0.1, 0.12, lz);
+          g.add(skid);
+          // Front upturned skid tip
+          const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.65, 8), carbonMat);
+          tip.rotation.z = Math.PI / 3.2;
+          tip.position.set(2.05, 0.30, lz);
+          g.add(tip);
+          // Front & rear support struts
+          [-0.95, 0.95].forEach(sx => {
+            const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 1.05, 8), carbonMat);
+            strut.position.set(sx, 0.55, lz * 0.85);
+            strut.rotation.x = lz > 0 ? 0.28 : -0.28;
+            g.add(strut);
+          });
+        });
+
+        // 8 Carbon-Fiber Radial Arms + Coaxial Dual-Motor Pods + 16 Spinning Blades!
+        const armAngles = [
+          0.26, 0.78,            // Front-Right pair
+          Math.PI - 0.78, Math.PI - 0.26, // Rear-Right pair
+          Math.PI + 0.26, Math.PI + 0.78, // Rear-Left pair
+          -0.78, -0.26           // Front-Left pair
+        ];
+        armAngles.forEach((ang, idx) => {
+          const armLen = 3.65;
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, armLen, 8), carbonMat);
+          arm.rotation.z = Math.PI / 2;
+          arm.rotation.y = -ang;
+          arm.position.set(Math.cos(ang) * (armLen * 0.5 + 0.65), 1.02, Math.sin(ang) * (armLen * 0.5 + 0.65));
+          arm.castShadow = true;
+          g.add(arm);
+
+          // Metallic coaxial motor pod at arm tip
+          const px = Math.cos(ang) * 4.35;
+          const pz = Math.sin(ang) * 4.35;
+          const podCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.72, 12), silverMat);
+          podCollar.position.set(px, 1.02, pz);
+          const podTop = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 12), carbonMat);
+          podTop.position.set(px, 1.46, pz);
+          const podBot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 12), carbonMat);
+          podBot.position.set(px, 0.58, pz);
+          g.add(podCollar, podTop, podBot);
+
+          // Upper & lower coaxial counter-rotating 2-blade propellers + blur disc
+          [1.58, 0.46].forEach((ry, layer) => {
+            const propGroup = new THREE.Group();
+            propGroup.position.set(px, ry, pz);
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.04, 0.19), bladeMat);
+            const tipA = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.045, 0.195), tipRedMat);
+            tipA.position.x = 1.08;
+            const tipB = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.045, 0.195), tipRedMat);
+            tipB.position.x = -1.08;
+            const blur = new THREE.Mesh(new THREE.CircleGeometry(1.18, 16), blurMat);
+            blur.rotation.x = -Math.PI / 2;
+            propGroup.add(blade, tipA, tipB, blur);
+            propGroup.userData.spinDir = (layer === 0 ? 1 : -1) * (idx % 2 === 0 ? 1 : -1);
+            g.add(propGroup);
+            animatedRotors.push(propGroup);
+          });
+        });
+
+        // Navigation LEDs (green starboard, red port, white nose)
+        const ledR = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+        ledR.position.set(1.2, 1.8, -1.15);
+        const ledG = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+        ledG.position.set(1.2, 1.8, 1.15);
+        g.add(ledR, ledG);
+
+        g.scale.setScalar(scale);
+        return g;
+      }
+
+      const evtolHelipad = createEH216S(1.35);
+      evtolHelipad.position.set(mainX - 13, 19.5, mainZ);
+      scene.add(evtolHelipad);
+
+      const evtolRunway = createEH216S(1.45);
+      evtolRunway.position.set(-122, 16, 40);
+      scene.add(evtolRunway);
+
+      // Night Drone Swarm Formation above Performance Plaza
+      const swarmGroup = new THREE.Group();
+      const swarmLights = [];
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 8; c++) {
+          const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.75, 8, 8),
+            new THREE.MeshBasicMaterial({ color: (r + c) % 2 === 0 ? 0x38bdf8 : 0xfbbf24 })
+          );
+          dot.userData.baseX = -68 + c * 7.2;
+          dot.userData.baseY = 24 + r * 4.2;
+          dot.userData.baseZ = 72 + (r - 2) * 5.5;
+          dot.userData.phase = r * 0.6 + c * 0.4;
+          dot.position.set(dot.userData.baseX, dot.userData.baseY, dot.userData.baseZ);
+          swarmGroup.add(dot);
+          swarmLights.push(dot);
+        }
+      }
+      swarmGroup.visible = false;
+      scene.add(swarmGroup);
+
+      // =========================================================================
+      // 10B. 3D Glowing Low-Altitude Flight Corridors & Helipad Landing Cones
+      // =========================================================================
+      const corridorGroup = new THREE.Group();
+      scene.add(corridorGroup);
+
+      // Smooth closed scenic flight path connecting Runway -> Plaza -> Complex Helipads
+      const scenicCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-122, 18, -75),
+        new THREE.Vector3(-122, 22, 75),
+        new THREE.Vector3(-44, 28, 72),
+        new THREE.Vector3(66, 30, 50),
+        new THREE.Vector3(20, 26, -45),
+        new THREE.Vector3(-80, 22, -85)
+      ], true);
+
+      const tubeGeo = new THREE.TubeGeometry(scenicCurve, 120, 0.55, 8, true);
+      const tubeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
+      const mainCorridorTube = new THREE.Mesh(tubeGeo, tubeMat);
+      corridorGroup.add(mainCorridorTube);
+
+      // Animated light beacons streaming along the low-altitude corridor
+      const corridorBeacons = [];
+      for (let i = 0; i < 16; i++) {
+        const b = new THREE.Mesh(
+          new THREE.SphereGeometry(0.95, 10, 10),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x7dd3fc : 0xfbbf24 })
+        );
+        b.userData.u = i / 16;
+        corridorGroup.add(b);
+        corridorBeacons.push(b);
+      }
+
+      // Translucent vertical takeoff/landing cones above the two rooftop helipads
+      const coneMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.16,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      [mainX - 13, mainX + 13].forEach(hx => {
+        const cone = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 4.8, 16, 20, 1, true), coneMat);
+        cone.position.set(hx, 26, mainZ);
+        corridorGroup.add(cone);
+      });
+
+      // =========================================================================
+      // 10C. Realistic Circulating Traffic (Perimeter Boulevards + Campus Shuttles)
+      // =========================================================================
+      const exteriorTrafficGroup = new THREE.Group();
+      scene.add(exteriorTrafficGroup);
+      const campusTrafficGroup = new THREE.Group();
+      scene.add(campusTrafficGroup);
+
+      const roadVehicles = [];     // { mesh, laneZ, dir, speed, x }
+      const campusVehicles = [];   // { mesh, curve, u, speed }
+
+      const headLightMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
+      const tailLightMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+      const cabinGlassMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2, metalness: 0.5 });
+
+      function createSedan(colorHex) {
+        const g = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.3, metalness: 0.35 });
+        const lower = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.72, 4.4), bodyMat);
+        lower.position.y = 0.62;
+        lower.castShadow = true;
+        const upper = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.62, 2.2), cabinGlassMat);
+        upper.position.set(0, 1.24, -0.15);
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.08, 1.85), bodyMat);
+        roof.position.set(0, 1.56, -0.15);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.16, 0.08), headLightMat);
+        hl.position.set(0, 0.68, 2.22);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.16, 0.08), tailLightMat);
+        tl.position.set(0, 0.68, -2.22);
+        g.add(lower, upper, roof, hl, tl);
+        [[-0.95, 1.35], [0.95, 1.35], [-0.95, -1.35], [0.95, -1.35]].forEach(([wx, wz]) => {
+          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 10), wheelMat);
+          w.rotation.z = Math.PI / 2;
+          w.position.set(wx, 0.36, wz);
+          g.add(w);
+        });
+        return g;
+      }
+
+      function createLogisticsTruck() {
+        const g = new THREE.Group();
+        const cabMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 });
+        const boxMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45 });
+        const stripeMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4 });
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.3, 2.3), cabMat);
+        cab.position.set(0, 1.55, 3.15);
+        cab.castShadow = true;
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.9, 0.12), cabinGlassMat);
+        windshield.position.set(0, 1.95, 4.3);
+        const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.75, 6.2), boxMat);
+        cargo.position.set(0, 1.9, -1.25);
+        cargo.castShadow = true;
+        const band = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.45, 6.22), stripeMat);
+        band.position.set(0, 2.0, -1.25);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.22, 0.1), headLightMat);
+        hl.position.set(0, 0.85, 4.32);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.22, 0.1), tailLightMat);
+        tl.position.set(0, 0.85, -4.38);
+        g.add(cab, windshield, cargo, band, hl, tl);
+        [[-1.2, 3.1], [1.2, 3.1], [-1.2, -1.8], [1.2, -1.8], [-1.2, -3.2], [1.2, -3.2]].forEach(([wx, wz]) => {
+          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.32, 10), wheelMat);
+          w.rotation.z = Math.PI / 2;
+          w.position.set(wx, 0.48, wz);
+          g.add(w);
+        });
+        return g;
+      }
+
+      function createShuttleBus() {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.6, 8.6), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 }));
+        body.position.y = 1.75;
+        body.castShadow = true;
+        const glass = new THREE.Mesh(new THREE.BoxGeometry(2.56, 1.05, 7.6), cabinGlassMat);
+        glass.position.y = 2.15;
+        const accent = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.32, 8.62), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.4 }));
+        accent.position.y = 1.25;
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.22, 0.1), headLightMat);
+        hl.position.set(0, 0.9, 4.32);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.22, 0.1), tailLightMat);
+        tl.position.set(0, 0.9, -4.32);
+        g.add(body, glass, accent, hl, tl);
+        [[-1.2, 2.6], [1.2, 2.6], [-1.2, -2.6], [1.2, -2.6]].forEach(([wx, wz]) => {
+          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.3, 10), wheelMat);
+          w.rotation.z = Math.PI / 2;
+          w.position.set(wx, 0.46, wz);
+          g.add(w);
+        });
+        return g;
+      }
+
+      // Exterior dual-lane traffic on 兴业南三路 (front) & 兴业南二路 (back)
+      const carColors = [0xf8fafc, 0x334155, 0x94a3b8, 0x0369a1, 0xd97706, 0x475569];
+      const extSpecs = [
+        { type: 'sedan',   color: carColors[0], z: 142.5, dir:  1, speed: 24, x: -180 },
+        { type: 'sedan',   color: carColors[1], z: 142.5, dir:  1, speed: 22, x: -40  },
+        { type: 'bus',     color: 0,            z: 142.5, dir:  1, speed: 18, x:  95  },
+        { type: 'sedan',   color: carColors[2], z: 133.5, dir: -1, speed: 25, x:  170 },
+        { type: 'sedan',   color: carColors[3], z: 133.5, dir: -1, speed: 21, x:  25  },
+        { type: 'truck',   color: 0,            z: 133.5, dir: -1, speed: 17, x: -115 },
+        { type: 'truck',   color: 0,            z: -134,  dir:  1, speed: 16, x: -150 },
+        { type: 'sedan',   color: carColors[4], z: -134,  dir:  1, speed: 23, x:  35  },
+        { type: 'truck',   color: 0,            z: -142,  dir: -1, speed: 16, x:  140 },
+        { type: 'sedan',   color: carColors[5], z: -142,  dir: -1, speed: 22, x: -60  }
+      ];
+      extSpecs.forEach(sp => {
+        const m = sp.type === 'truck' ? createLogisticsTruck()
+                : sp.type === 'bus'   ? createShuttleBus()
+                : createSedan(sp.color);
+        m.position.set(sp.x, 0.0, sp.z);
+        m.rotation.y = sp.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        exteriorTrafficGroup.add(m);
+        roadVehicles.push({ mesh: m, laneZ: sp.z, dir: sp.dir, speed: sp.speed, x: sp.x });
+      });
+
+      // Internal campus circulating loop (shuttle bus + logistics truck + 2 sedans)
+      const campusLoopCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-90, 0.22, 22),
+        new THREE.Vector3(42, 0.22, 22),
+        new THREE.Vector3(42, 0.22, -110),
+        new THREE.Vector3(42, 0.22, 22),
+        new THREE.Vector3(42, 0.22, 114),
+        new THREE.Vector3(-90, 0.22, 114)
+      ], true);
+
+      const campusSpecs = [
+        { mesh: createShuttleBus(),     u: 0.05, speed: 0.022 },
+        { mesh: createLogisticsTruck(), u: 0.35, speed: 0.018 },
+        { mesh: createSedan(0xf8fafc),  u: 0.62, speed: 0.026 },
+        { mesh: createSedan(0x0284c7),  u: 0.84, speed: 0.024 }
+      ];
+      campusSpecs.forEach(sp => {
+        campusTrafficGroup.add(sp.mesh);
+        campusVehicles.push({ mesh: sp.mesh, curve: campusLoopCurve, u: sp.u, speed: sp.speed });
+      });
+
+      // =========================================================================
+      // 10D. Construction-Stage Props (Visible when Progress Slider < 92%)
+      // =========================================================================
+      const constructionGroup = new THREE.Group();
+      constructionGroup.visible = false;
+      scene.add(constructionGroup);
+
+      // Raw gravel/earth overlay for unfinished runway & plaza at 70% progress
+      const dirtMat = new THREE.MeshStandardMaterial({ color: 0x9c8e7a, roughness: 0.96 });
+      const rawRunway = new THREE.Mesh(new THREE.BoxGeometry(44.4, 0.28, 224.4), dirtMat);
+      rawRunway.position.set(-122, 0.25, 0);
+      const rawPlaza = new THREE.Mesh(new THREE.BoxGeometry(92.4, 0.28, 78.4), dirtMat);
+      rawPlaza.position.set(-44, 0.25, 72);
+      constructionGroup.add(rawRunway, rawPlaza);
+
+      // Orange/white construction barriers & safety cones along outdoor roads
+      const coneOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 });
+      for (let cx = -90; cx <= 90; cx += 18) {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.85, 2.2, 8), coneOrange);
+        cone.position.set(cx, 1.2, 27);
+        constructionGroup.add(cone);
+      }
+      // Small yellow site excavator/crane staging near outdoor utility corridor
+      const siteCrane = new THREE.Group();
+      const cBase = new THREE.Mesh(new THREE.BoxGeometry(4.5, 2.6, 7.5), new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.5 }));
+      cBase.position.y = 1.6;
+      const cBoom = new THREE.Mesh(new THREE.BoxGeometry(0.9, 14, 0.9), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 }));
+      cBoom.position.set(0, 7.5, 4.5);
+      cBoom.rotation.x = 0.55;
+      siteCrane.add(cBase, cBoom);
+      siteCrane.position.set(-45, 0.3, 62);
+      constructionGroup.add(siteCrane);
+
+      // =========================================================================
+      // 11. 3D Floating HTML Labels
+      // =========================================================================
+      const labelDefs = [
+        { key: 'complex_main', text: '综合楼 (11,757.78㎡)', pos: new THREE.Vector3(79, 25, 50) },
+        { key: 'complex_annex', text: '餐厅 / 员工宿舍', pos: new THREE.Vector3(122, 18, 72) },
+        { key: 'assembly', text: '3栋装配车间 (约22,000㎡)', pos: new THREE.Vector3(-30, 19, -44) },
+        { key: 'machining', text: '3栋加工车间 (约9,000㎡)', pos: new THREE.Vector3(90, 16, -44) },
+        { key: 'runway', text: '航空器滑翔跑道', pos: new THREE.Vector3(-122, 6, -10) },
+        { key: 'plaza', text: '无人机表演场地', pos: new THREE.Vector3(-44, 6, 72) },
+        { key: 'fire_room', text: '园区入口 · 综合配套', pos: new THREE.Vector3(136, 9, 108) }
+      ];
+
+      const labelEls = labelDefs.map(def => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'label-pin glass rounded-full px-2.5 py-1 text-[11px] font-medium text-white border border-sky-400/40 shadow-lg flex items-center gap-1.5';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-400 inline-block"></span><span>' + def.text + '</span>';
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectBuilding(def.key);
+        });
+        labelsLayer.appendChild(el);
+        return { el, def };
+      });
+
+      // Complex Building Interior Functional Zoning Callout Labels + 3D Leader Lines (exact match to complex_3d_zoning.jpg)
+      const zoningLabelDefs = [
+        { key: 'complex_main',  text: '四层研发',       color: '#F5D000', anchor: new THREE.Vector3(56, 15.2, 46), labelPos: new THREE.Vector3(36, 22.5, 42) },
+        { key: 'complex_main',  text: '二、三层办公',   color: '#6FA832', anchor: new THREE.Vector3(54, 9.0, 52),  labelPos: new THREE.Vector3(33, 14.0, 50) },
+        { key: 'complex_main',  text: '一层展厅',       color: '#D96B43', anchor: new THREE.Vector3(54, 2.8, 57),  labelPos: new THREE.Vector3(33, 6.2, 58) },
+        { key: 'complex_main',  text: '屋顶咖啡观演台', color: '#E57A44', anchor: new THREE.Vector3(68, 5.6, 70),  labelPos: new THREE.Vector3(56, 11.5, 76) },
+        { key: 'complex_main',  text: '阶梯',           color: '#E57A44', anchor: new THREE.Vector3(68, 2.5, 88),  labelPos: new THREE.Vector3(68, 6.5, 99) },
+        { key: 'complex_annex', text: '标间宿舍',       color: '#0077CC', anchor: new THREE.Vector3(128, 10.6, 58), labelPos: new THREE.Vector3(147, 17.5, 56) },
+        { key: 'complex_annex', text: '员工宿舍',       color: '#5DA9D6', anchor: new THREE.Vector3(128, 6.6, 72),  labelPos: new THREE.Vector3(148, 11.2, 72) },
+        { key: 'complex_annex', text: '餐厅',           color: '#0E5A5A', anchor: new THREE.Vector3(128, 2.6, 86),  labelPos: new THREE.Vector3(147, 5.5, 88) }
+      ];
+
+      const zoningLeaderGroup = new THREE.Group();
+      scene.add(zoningLeaderGroup);
+
+      const zoningLabelEls = zoningLabelDefs.map(def => {
+        // 3D leader line + anchor dot
+        const lineGeo = new THREE.BufferGeometry().setFromPoints([def.anchor, def.labelPos]);
+        const lineMat = new THREE.LineBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.78 });
+        const line = new THREE.Line(lineGeo, lineMat);
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.55, 8, 8),
+          new THREE.MeshBasicMaterial({ color: def.color })
+        );
+        dot.position.copy(def.anchor);
+        zoningLeaderGroup.add(line, dot);
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'label-pin rounded-full px-2 py-0.5 text-[10px] font-semibold text-white shadow-md flex items-center gap-1 border border-white/30';
+        el.style.background = 'rgba(15, 23, 42, 0.86)';
+        el.innerHTML = '<span class="w-2 h-2 rounded-full inline-block" style="background:' + def.color + '"></span><span>' + def.text + '</span>';
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectBuilding(def.key);
+        });
+        labelsLayer.appendChild(el);
+        return { el, def };
+      });
+
+      // =========================================================================
+      // 12. Smooth Custom Orbit / Pan / Zoom Camera Controller
+      // =========================================================================
+      const camPresets = {
+        birdseye:  { target: [5, 4, 8],     theta: 0.72,  phi: 0.96, radius: 335 },
+        complex:   { target: [84, 8, 60],   theta: 0.58,  phi: 1.12, radius: 135 },
+        workshops: { target: [16, 6, -42],  theta: 0.85,  phi: 0.94, radius: 225 },
+        runway:    { target: [-98, 6, 12],  theta: -0.62, phi: 1.14, radius: 195 },
+        top:       { target: [0, 0, 0],     theta: 0.0,   phi: 0.14, radius: 390 }
+      };
+
+      const camState = {
+        target: new THREE.Vector3(5, 4, 8),
+        goalTarget: new THREE.Vector3(5, 4, 8),
+        theta: 0.72, goalTheta: 0.72,
+        phi: 0.96,   goalPhi: 0.96,
+        radius: 335, goalRadius: 335
+      };
+
+      function applyCamera(instant) {
+        const lerp = instant ? 1.0 : 0.1;
+        camState.target.lerp(camState.goalTarget, lerp);
+        camState.theta += (camState.goalTheta - camState.theta) * lerp;
+        camState.phi += (camState.goalPhi - camState.phi) * lerp;
+        camState.radius += (camState.goalRadius - camState.radius) * lerp;
+
+        const sinPhi = Math.sin(camState.phi);
+        camera.position.set(
+          camState.target.x + camState.radius * sinPhi * Math.sin(camState.theta),
+          camState.target.y + camState.radius * Math.cos(camState.phi),
+          camState.target.z + camState.radius * sinPhi * Math.cos(camState.theta)
+        );
+        camera.lookAt(camState.target);
+      }
+      applyCamera(true);
+
+      // Pointer & Touch Drag / Zoom
+      let isDragging = false;
+      let dragMode = 'orbit';
+      let prevX = 0, prevY = 0;
+      let downX = 0, downY = 0;
+      let pinchDist = 0;
+
+      renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
+      renderer.domElement.addEventListener('pointerdown', e => {
+        if (chaseMode) setChaseMode(false);
+        if (tourActive) stopTour();
+        isDragging = true;
+        dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+        prevX = downX = e.clientX;
+        prevY = downY = e.clientY;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+
+        if (dragMode === 'orbit') {
+          camState.goalTheta -= dx * 0.006;
+          camState.goalPhi = Math.max(0.12, Math.min(1.44, camState.goalPhi - dy * 0.006));
+        } else {
+          const panScale = camState.goalRadius * 0.0014;
+          const forward = new THREE.Vector3();
+          camera.getWorldDirection(forward);
+          forward.y = 0; forward.normalize();
+          const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+          camState.goalTarget.addScaledVector(right, -dx * panScale);
+          camState.goalTarget.addScaledVector(forward, dy * panScale);
+        }
+      });
+      window.addEventListener('pointerup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+        if (moved < 5 && e.target === renderer.domElement) {
+          handleRayClick(e.clientX, e.clientY);
+        }
+      });
+      renderer.domElement.addEventListener('wheel', e => {
+        e.preventDefault();
+        camState.goalRadius = Math.max(70, Math.min(560, camState.goalRadius * (1 + e.deltaY * 0.001)));
+      }, { passive: false });
+
+      // Touch pinch-zoom
+      renderer.domElement.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) {
+          pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+      renderer.domElement.addEventListener('touchmove', e => {
+        if (e.touches.length === 2) {
+          const dNow = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (pinchDist > 0) {
+            camState.goalRadius = Math.max(70, Math.min(560, camState.goalRadius * (pinchDist / dNow)));
+          }
+          pinchDist = dNow;
+        }
+      }, { passive: true });
+
+      // =========================================================================
+      // 13. Selection, Highlighting & UI Drawer Updates
+      // =========================================================================
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+      let selectedKey = null;
+
+      function renderInfoDrawer(data, isOverview) {
+        document.getElementById('info-tag').textContent = data.tag;
+        document.getElementById('info-title').textContent = data.title;
+        document.getElementById('info-desc').textContent = data.desc;
+        document.getElementById('reset-select-btn').classList.toggle('hidden', isOverview);
+
+        const mGrid = document.getElementById('info-metrics');
+        mGrid.innerHTML = data.metrics.map(m => (
+          '<div class="rounded-xl bg-slate-900/75 border border-slate-700/70 px-2.5 py-2">' +
+            '<div class="text-[10px] text-slate-400">' + m.label + '</div>' +
+            '<div class="text-xs font-bold text-sky-300 mt-0.5 leading-snug">' + m.value + '</div>' +
+          '</div>'
+        )).join('');
+
+        const bList = document.getElementById('info-bullets');
+        bList.innerHTML = data.bullets.map(b => (
+          '<li class="flex items-start gap-1.5">' +
+            '<span class="text-sky-400 mt-0.5">▪</span><span>' + b + '</span>' +
+          '</li>'
+        )).join('');
+      }
+      renderInfoDrawer(CAMPUS_OVERVIEW, true);
+
+      function clearHighlights() {
+        Object.values(groupByKey).forEach(list => {
+          list.forEach(mesh => {
+            if (mesh.material && mesh.material.emissive) {
+              mesh.material.emissive.setHex(0x000000);
+            }
+          });
+        });
+      }
+
+      function selectBuilding(key) {
+        clearHighlights();
+        if (!key || !BUILDING_DATA[key]) {
+          selectedKey = null;
+          renderInfoDrawer(CAMPUS_OVERVIEW, true);
+          return;
+        }
+        selectedKey = key;
+        renderInfoDrawer(BUILDING_DATA[key], false);
+        const drawer = document.getElementById('info-drawer');
+        if (drawer.classList.contains('translate-x-[120%]')) {
+          drawer.classList.remove('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+        }
+        (groupByKey[key] || []).forEach(mesh => {
+          if (mesh.material && mesh.material.emissive) {
+            mesh.material.emissive.setHex(0x164e63);
+          }
+        });
+      }
+
+      function handleRayClick(clientX, clientY) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(interactiveMeshes, false);
+        if (hits.length > 0 && hits[0].object.userData.buildingKey) {
+          selectBuilding(hits[0].object.userData.buildingKey);
+        } else {
+          selectBuilding(null);
+        }
+      }
+
+      // =========================================================================
+      // 14. Visual Mode Switching (Realistic / Zoning / Cutaway / Night)
+      // =========================================================================
+      let currentMode = 'realistic';
+      let isNight = false;
+      let showLabels = true;
+      let showZoningLabels = true;
+      let showCorridor = true;
+      let animateFlight = true;
+      let chaseMode = false;
+      let tourActive = false;
+      let tourTimer = null;
+      let tourIndex = 0;
+
+      function setVisualMode(mode) {
+        currentMode = mode;
+        ['realistic', 'zoning', 'cutaway'].forEach(m => {
+          const btn = document.getElementById('mode-' + m);
+          btn.classList.toggle('active-gold', m === mode);
+        });
+        document.getElementById('zoning-legend').classList.toggle('hidden', mode !== 'zoning');
+
+        realisticMaterials.forEach(item => {
+          item.mesh.material = (mode === 'zoning') ? item.zoningMat : item.realMat;
+          if (item.isRoof) {
+            item.mesh.material.transparent = true;
+            item.mesh.material.opacity = (mode === 'cutaway') ? 0.22 : 1.0;
+          }
+        });
+
+        workshopRoofs.forEach(r => {
+          r.targetY = (mode === 'cutaway') ? 9.5 : 0;
+        });
+
+        if (mode === 'cutaway') {
+          setCameraPreset('workshops');
+        } else if (mode === 'zoning') {
+          setCameraPreset('complex');
+        }
+
+        if (selectedKey) selectBuilding(selectedKey);
+      }
+
+      function setCameraPreset(name) {
+        if (chaseMode) setChaseMode(false);
+        const p = camPresets[name];
+        if (!p) return;
+        camState.goalTarget.set(p.target[0], p.target[1], p.target[2]);
+        camState.goalTheta = p.theta;
+        camState.goalPhi = p.phi;
+        camState.goalRadius = p.radius;
+        document.querySelectorAll('.cam-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.cam === name);
+        });
+      }
+
+      function toggleNightMode() {
+        isNight = !isNight;
+        document.getElementById('toggle-night').classList.toggle('active', isNight);
+        scene.background = isNight ? nightSkyColor.clone() : daySkyColor.clone();
+        scene.fog.color.copy(scene.background);
+        hemiLight.intensity = isNight ? 0.26 : 0.72;
+        sunLight.intensity = isNight ? 0.28 : 1.15;
+        sunLight.color.setHex(isNight ? 0x6ea8fe : 0xfff6e5);
+        swarmGroup.visible = isNight;
+        runwayLights.forEach(b => { b.visible = isNight; });
+      }
+
+      // Wire up UI Buttons
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+      });
+      document.getElementById('mode-realistic').addEventListener('click', () => setVisualMode('realistic'));
+      document.getElementById('mode-zoning').addEventListener('click', () => setVisualMode('zoning'));
+      document.getElementById('mode-cutaway').addEventListener('click', () => setVisualMode('cutaway'));
+      document.getElementById('toggle-night').addEventListener('click', toggleNightMode);
+
+      document.getElementById('toggle-labels').addEventListener('click', (e) => {
+        showLabels = !showLabels;
+        e.currentTarget.classList.toggle('active', showLabels);
+        labelEls.forEach(({ el }) => { if (!showLabels) el.style.display = 'none'; });
+      });
+      document.getElementById('toggle-zoning-labels').addEventListener('click', (e) => {
+        showZoningLabels = !showZoningLabels;
+        e.currentTarget.classList.toggle('active-gold', showZoningLabels);
+        zoningLeaderGroup.visible = showZoningLabels;
+        zoningLabelEls.forEach(({ el }) => { if (!showZoningLabels) el.style.display = 'none'; });
+      });
+      document.getElementById('toggle-flight').addEventListener('click', (e) => {
+        animateFlight = !animateFlight;
+        e.currentTarget.classList.toggle('active', animateFlight);
+      });
+      document.getElementById('reset-select-btn').addEventListener('click', () => selectBuilding(null));
+
+      const drawerEl = document.getElementById('info-drawer');
+      document.getElementById('toggle-drawer-btn').addEventListener('click', () => {
+        const hidden = drawerEl.classList.contains('translate-x-[120%]');
+        if (hidden) {
+          drawerEl.classList.remove('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+        } else {
+          drawerEl.classList.add('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+        }
+      });
+      // Auto-collapse drawer on small screens so 3D canvas has full room
+      if (window.innerWidth < 768) {
+        drawerEl.classList.add('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+      }
+
+      // Feature 1: Low-Altitude Corridor Toggle & EH216-S Chase Camera
+      document.getElementById('toggle-corridor').addEventListener('click', (e) => {
+        showCorridor = !showCorridor;
+        e.currentTarget.classList.toggle('active', showCorridor);
+        corridorGroup.visible = showCorridor;
+      });
+
+      function setChaseMode(on) {
+        chaseMode = on;
+        document.getElementById('btn-chase').classList.toggle('active-gold', chaseMode);
+        if (chaseMode && !animateFlight) {
+          animateFlight = true;
+          document.getElementById('toggle-flight').classList.add('active');
+        }
+        if (chaseMode) {
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          showToast('已切换至 EH216-S 空中跟随视角（拖拽画面可退出）');
+        }
+      }
+      document.getElementById('btn-chase').addEventListener('click', () => {
+        if (tourActive) stopTour();
+        setChaseMode(!chaseMode);
+      });
+
+      // Feature 2: Construction Progress Comparison Slider (70% Current <-> 100% Completed)
+      const progressSlider = document.getElementById('progress-slider');
+      const progressBadge = document.getElementById('progress-val-badge');
+      function applyConstructionProgress(val) {
+        const pct = Number(val);
+        if (pct < 82) {
+          progressBadge.textContent = pct + '% · 主体/屋面完工(施工中)';
+          constructionGroup.visible = true;
+          treesGroup.visible = false;
+          lawn.visible = false;
+          finishedDecorGroup.visible = false;
+          campusTrafficGroup.visible = false;
+        } else if (pct < 95) {
+          progressBadge.textContent = pct + '% · 跑道管网与绿化施工';
+          constructionGroup.visible = false;
+          treesGroup.visible = true;
+          const sc = (pct - 80) / 15;
+          treesGroup.scale.set(1, Math.max(0.25, sc), 1);
+          lawn.visible = true;
+          finishedDecorGroup.visible = false;
+          campusTrafficGroup.visible = false;
+        } else {
+          progressBadge.textContent = pct + '% · 竣工投产状态';
+          constructionGroup.visible = false;
+          treesGroup.visible = true;
+          treesGroup.scale.set(1, 1, 1);
+          lawn.visible = true;
+          finishedDecorGroup.visible = true;
+          campusTrafficGroup.visible = true;
+        }
+      }
+      progressSlider.addEventListener('input', (e) => applyConstructionProgress(e.target.value));
+
+      // Feature 3: Guided Auto-Tour (Presentation Mode)
+      const tourSteps = [
+        {
+          title: '园区全景 · 127.8 亩低空产业基地',
+          desc: '总建筑面积 44,580㎡，当前整体进度已完成 70%，主体、门窗、外墙与屋面全部完工，预计明年 6 月竣工。',
+          action: () => { if (isNight) toggleNightMode(); setVisualMode('realistic'); setCameraPreset('birdseye'); selectBuilding(null); }
+        },
+        {
+          title: '多层综合楼 · 立体功能分区与双停机坪',
+          desc: '综合楼 11,757.78㎡，涵盖一层展厅、二三层办公、四层研发、前侧屋顶咖啡观演台与阶梯，以及餐厅与宿舍。',
+          action: () => { if (isNight) toggleNightMode(); setVisualMode('zoning'); setCameraPreset('complex'); selectBuilding('complex_main'); }
+        },
+        {
+          title: '核心制造区 · 加工与装配车间剖视',
+          desc: '3 栋加工车间（约 9,000㎡）衔接 3 栋装配车间（约 22,000㎡），规划年产 500 架 EH216 与 2,000 架文旅机型。',
+          action: () => { if (isNight) toggleNightMode(); setVisualMode('cutaway'); setCameraPreset('workshops'); selectBuilding('assembly'); }
+        },
+        {
+          title: '低空试飞 · EH216-S 跟随视角与发光航路',
+          desc: '切换 EH216-S 空中跟随视角，沿低空飞行走廊俯瞰滑翔跑道、表演场地与园区循环车流。',
+          action: () => { if (isNight) toggleNightMode(); setVisualMode('realistic'); selectBuilding('runway'); setChaseMode(true); }
+        },
+        {
+          title: '文旅演艺 · 夜景无人机编队灯光秀',
+          desc: '夜幕下无人机表演场地升起编队灯阵，直面综合楼咖啡观演台，打造阿勒泰低空科普与夜间文旅新地标。',
+          action: () => { setChaseMode(false); setVisualMode('realistic'); if (!isNight) toggleNightMode(); setCameraPreset('birdseye'); selectBuilding('plaza'); }
+        }
+      ];
+
+      function runTourStep(idx) {
+        tourIndex = idx % tourSteps.length;
+        const st = tourSteps[tourIndex];
+        document.getElementById('tour-step-badge').textContent = '自动导览 ' + (tourIndex + 1) + '/' + tourSteps.length;
+        document.getElementById('tour-step-title').textContent = st.title;
+        document.getElementById('tour-step-desc').textContent = st.desc;
+        document.getElementById('tour-caption').classList.remove('hidden');
+        st.action();
+      }
+
+      function stopTour() {
+        tourActive = false;
+        if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+        document.getElementById('btn-tour').classList.remove('active');
+        document.getElementById('btn-tour').textContent = '▶ 自动导览';
+        document.getElementById('tour-caption').classList.add('hidden');
+      }
+
+      document.getElementById('btn-tour').addEventListener('click', () => {
+        if (tourActive) {
+          stopTour();
+        } else {
+          if (Number(progressSlider.value) < 100) {
+            progressSlider.value = '100';
+            applyConstructionProgress(100);
+          }
+          tourActive = true;
+          document.getElementById('btn-tour').classList.add('active');
+          document.getElementById('btn-tour').textContent = '■ 停止导览';
+          runTourStep(0);
+          tourTimer = setInterval(() => runTourStep(tourIndex + 1), 6000);
+        }
+      });
+
+      // Feature 4: 1-Click Clean HD PNG Screenshot Export (for PPT / Brochures)
+      document.getElementById('btn-screenshot').addEventListener('click', () => {
+        renderer.render(scene, camera);
+        try {
+          const dataURL = renderer.domElement.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = dataURL;
+          a.download = '布尔津低空经济产业基地_三维视图.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('已导出当前视角高清无边框三维大图（PNG）');
+        } catch (err) {
+          showToast('当前环境不支持直接下载，请尝试右键画布另存为图片');
+        }
+      });
+
+      // =========================================================================
+      // 15. Animation Loop & Resize Handling
+      // =========================================================================
+      const clock = new THREE.Clock();
+      const projVec = new THREE.Vector3();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        if (!chaseMode) applyCamera(false);
+
+        // Smooth roof lift in cutaway mode
+        workshopRoofs.forEach(r => {
+          const ty = r.targetY || 0;
+          r.group.position.y += (ty - r.group.position.y) * 0.1;
+        });
+
+        // EH216-S flight animation + Low-altitude corridor + Gecko convoy + Interior assembly line
+        if (animateFlight) {
+          animatedRotors.forEach(d => { d.rotation.y += 0.42 * (d.userData.spinDir || 1); });
+          // Helipad vertical hover cycle
+          evtolHelipad.position.y = 19.2 + Math.sin(t * 1.1) * 3.8 + 3.8;
+          evtolHelipad.rotation.y = Math.sin(t * 0.4) * 0.3;
+
+          // Scenic EH216-S flight along the 3D low-altitude corridor
+          const u = (t * 0.045) % 1;
+          const uNext = (u + 0.005) % 1;
+          const posNow = scenicCurve.getPointAt(u);
+          const posNext = scenicCurve.getPointAt(uNext);
+          evtolRunway.position.copy(posNow);
+          const heading = Math.atan2(-(posNext.z - posNow.z), posNext.x - posNow.x);
+          evtolRunway.rotation.y = heading;
+
+          // Stream glowing corridor beacons
+          if (showCorridor) {
+            corridorBeacons.forEach(b => {
+              const bu = (b.userData.u + t * 0.09) % 1;
+              b.position.copy(scenicCurve.getPointAt(bu));
+            });
+          }
+
+          // Exterior perimeter road dual-lane circulating traffic
+          roadVehicles.forEach(v => {
+            v.x += v.dir * v.speed * 0.016;
+            if (v.x > 230) v.x = -230;
+            if (v.x < -230) v.x = 230;
+            v.mesh.position.x = v.x;
+          });
+
+          // Internal campus circulating shuttles, trucks & cars
+          campusVehicles.forEach(v => {
+            v.u = (v.u + v.speed * 0.016) % 1;
+            const cNow = v.curve.getPointAt(v.u);
+            const cNext = v.curve.getPointAt((v.u + 0.008) % 1);
+            v.mesh.position.copy(cNow);
+            v.mesh.lookAt(cNext.x, cNow.y, cNext.z);
+          });
+
+          // Interior workshop overhead cranes & assembly pods gentle movement
+          animatedCranes.forEach(cr => {
+            cr.position.x = Math.sin(t * 0.5 + cr.userData.phase) * cr.userData.span;
+          });
+          animatedPods.forEach(pod => {
+            const span = pod.userData.maxX - pod.userData.minX;
+            const px = pod.userData.minX + ((pod.userData.offset + t * 2.2) % span);
+            pod.position.x = px;
+          });
+        }
+
+        // EH216-S Chase Camera override when active
+        if (chaseMode) {
+          const u = (t * 0.045) % 1;
+          const uBack = (u - 0.065 + 1) % 1;
+          const uAhead = (u + 0.04) % 1;
+          const backPt = scenicCurve.getPointAt(uBack);
+          const aheadPt = scenicCurve.getPointAt(uAhead);
+          const desiredCam = new THREE.Vector3(backPt.x, backPt.y + 16, backPt.z);
+          camera.position.lerp(desiredCam, 0.08);
+          camera.lookAt(aheadPt.x, aheadPt.y - 4, aheadPt.z);
+        }
+
+        // Night drone swarm gentle wave
+        if (isNight) {
+          swarmLights.forEach(dot => {
+            dot.position.y = dot.userData.baseY + Math.sin(t * 2.2 + dot.userData.phase) * 1.6;
+          });
+        }
+
+        // Update 3D projected labels
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        if (showLabels) {
+          labelEls.forEach(({ el, def }) => {
+            projVec.copy(def.pos).project(camera);
+            if (projVec.z > 1) {
+              el.style.display = 'none';
+            } else {
+              el.style.display = 'flex';
+              el.style.left = ((projVec.x * 0.5 + 0.5) * vw) + 'px';
+              el.style.top = ((-projVec.y * 0.5 + 0.5) * vh) + 'px';
+            }
+          });
+        }
+        if (showZoningLabels) {
+          zoningLabelEls.forEach(({ el, def }) => {
+            projVec.copy(def.labelPos).project(camera);
+            if (projVec.z > 1) {
+              el.style.display = 'none';
+            } else {
+              el.style.display = 'flex';
+              el.style.left = ((projVec.x * 0.5 + 0.5) * vw) + 'px';
+              el.style.top = ((-projVec.y * 0.5 + 0.5) * vh) + 'px';
+            }
+          });
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+  </script>
+</body>
+</html>
